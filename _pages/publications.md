@@ -50,7 +50,7 @@ Conference and Journal Papers
      * Haoyi Zhang, Jiechen Huang, Bingyang Liu, Wenjian Yu\*, **Yibo Lin**\* and Runsheng Wang 
      * ACM Transactions on Design Automation of Electronic Systems (TODAES), 2026.
             
-  ### J246. SoftClay3D: Exploring Intra-Module Partitioning with True-3D Floorplan and Placement Engines 
+  ### J246. [SoftClay3D: Exploring Intra-Module Partitioning with True-3D Floorplan and Placement Engines](https://doi.org/10.1109/TCAD.2026.3753179) 
      * accepted
      * Yifan Chen, Zixiao Wang, Zhe Liu, Ke Xu, Meng Li, Bei Yu, Runsheng Wang and **Yibo Lin**\* 
      * IEEE Transactions on Computer-Aided Design of Integrated Circuits and Systems (TCAD), 2026.

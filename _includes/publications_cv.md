@@ -18,7 +18,7 @@
             
 * J247. Haoyi Zhang, Jiechen Huang, Bingyang Liu, Wenjian Yu\*, **Yibo Lin**\* and Runsheng Wang, "[APEC-Route: Guiding Analog Routing with On-the-Fly Parasitic Extraction Based on a Neural Capacitance Model](https://doi.org/10.1145/3848639)," ACM Transactions on Design Automation of Electronic Systems (TODAES), 2026. (accepted)
             
-* J246. Yifan Chen, Zixiao Wang, Zhe Liu, Ke Xu, Meng Li, Bei Yu, Runsheng Wang and **Yibo Lin**\*, "SoftClay3D: Exploring Intra-Module Partitioning with True-3D Floorplan and Placement Engines," IEEE Transactions on Computer-Aided Design of Integrated Circuits and Systems (TCAD), 2026. (accepted)
+* J246. Yifan Chen, Zixiao Wang, Zhe Liu, Ke Xu, Meng Li, Bei Yu, Runsheng Wang and **Yibo Lin**\*, "[SoftClay3D: Exploring Intra-Module Partitioning with True-3D Floorplan and Placement Engines](https://doi.org/10.1109/TCAD.2026.3753179)," IEEE Transactions on Computer-Aided Design of Integrated Circuits and Systems (TCAD), 2026. (accepted)
             
 * C245. Mengjia Dai, Hongduo Liu, Yuhao Ji, Xiaojing Su, **Yibo Lin** and Bei Yu\*, "Soft-Constrained Triple Patterning Layout Decomposition," IEEE International Conference on Computer Design (ICCD), Hong Kong, China, Nov 16-18, 2026. (accepted)
             

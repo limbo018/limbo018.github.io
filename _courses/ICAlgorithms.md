@@ -54,7 +54,6 @@ Course Material · Spring 2026
 4. 机器学习
   - [机器学习算法（74页）](/courses/ICAlgorithms-slides/05.1-ML.pdf){: .share-button}
   - [深度学习（144页）](/courses/ICAlgorithms-slides/05.2-DL.pdf){: .share-button}
-  - [拓展专题：图神经网络初探（91页）](/courses/ICAlgorithms-slides/图神经网络初探%20From%20CNNs,%20Transformers%20to%20GNNs.pdf){: .share-button}
 
 Course Project
 ======
@@ -63,7 +62,7 @@ Course Project
 
 - [课程大作业要求（PDF）](/courses/ICAlgorithms-projects/course-project-instructions-2026.pdf){: .share-button}
 - [2026学生项目精选：本地展示页](/courses/ICAlgorithms-project-showcase.html){: .share-button}
-- 2026学期共形成10组课程项目。本次选取5项进行本地展示，涵盖数学规划、离散优化、图划分、动态规划及芯片与计算系统。项目报告尚未公开，正式发布前需取得作者同意并完成必要的信息处理。
+- 2026学期共形成10组课程项目。本次选取4项进行本地展示，涵盖数学规划、离散优化、动态规划及芯片与计算系统。项目报告尚未公开，正式发布前需取得作者同意并完成必要的信息处理。
 
 Flipped Classroom
 ======

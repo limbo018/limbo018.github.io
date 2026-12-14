@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>集成电路工程算法｜2026 学生项目精选</title>
+  <style>
+    :root { --red:#C8102E; --red-dark:#8F0B20; --gold:#D6C696; --ink:#24272D; --muted:#68707A; --line:#E7E2D9; --wash:#F6F4EF; }
+    * { box-sizing:border-box; }
+    body { margin:0; color:var(--ink); background:var(--wash); font-family:"Microsoft YaHei","PingFang SC","Noto Sans CJK SC",Arial,sans-serif; }
+    a { color:inherit; }
+    button, a { -webkit-tap-highlight-color:transparent; }
+    .topbar { min-height:58px; padding:0 5vw; display:flex; align-items:center; justify-content:space-between; gap:20px; color:#fff; background:linear-gradient(110deg,var(--red-dark),var(--red)); border-bottom:4px solid var(--gold); }
+    .brand { font-size:14px; letter-spacing:.05em; }
+    .back { font-size:13px; text-decoration:none; }
+    .back:hover { text-decoration:underline; }
+    .hero { padding:46px 5vw 34px; background:#fff; border-bottom:1px solid var(--line); }
+    .hero-inner { max-width:1180px; margin:auto; }
+    .eyebrow { margin:0 0 10px; color:var(--red); font-size:12px; font-weight:700; letter-spacing:.13em; text-transform:uppercase; }
+    h1 { margin:0; font-size:clamp(28px,4vw,46px); line-height:1.25; }
+    .lead { max-width:850px; margin:16px 0 0; color:var(--muted); font-size:15px; line-height:1.9; }
+    .preview-note { display:flex; gap:12px; align-items:flex-start; max-width:1180px; margin:24px auto 0; padding:13px 16px; color:#72561E; background:#FBF6E9; border-left:4px solid var(--gold); font-size:13px; line-height:1.7; }
+    .preview-note strong { white-space:nowrap; }
+    main { max-width:1180px; margin:0 auto; padding:28px 5vw 56px; }
+    .section-head { display:flex; align-items:flex-end; justify-content:space-between; gap:20px; margin-bottom:20px; }
+    h2 { margin:0; font-size:23px; }
+    .section-head p { margin:6px 0 0; color:var(--muted); font-size:13px; }
+    .filters { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:24px; }
+    .filter { padding:8px 13px; border:1px solid #DCD6CA; border-radius:999px; color:#5F6670; background:#fff; cursor:pointer; font-size:12px; }
+    .filter:hover, .filter.active { color:#fff; border-color:var(--red); background:var(--red); }
+    .grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; }
+    .card { position:relative; display:flex; flex-direction:column; min-height:410px; padding:26px; overflow:hidden; background:#fff; border:1px solid var(--line); border-radius:12px; box-shadow:0 8px 28px rgba(48,35,24,.055); }
+    .card::before { content:""; position:absolute; left:0; top:0; bottom:0; width:5px; background:var(--accent,var(--red)); }
+    .card.featured { grid-column:1/-1; min-height:340px; padding-right:34%; background:linear-gradient(125deg,#fff 58%,#FAF5EC); }
+    .card.hidden { display:none; }
+    .number { position:absolute; right:22px; top:12px; color:#F0EAE0; font-family:Georgia,serif; font-size:72px; line-height:1; pointer-events:none; }
+    .featured .number { right:30px; top:28px; color:#E7DDC9; font-size:112px; }
+    .card .eyebrow { position:relative; margin-bottom:12px; padding-right:62px; }
+    .card h3 { position:relative; margin:0; max-width:92%; font-size:22px; line-height:1.5; }
+    .english { position:relative; margin:8px 0 0; color:#8A8F96; font-family:Georgia,serif; font-size:13px; line-height:1.55; }
+    .authors { position:relative; margin:14px 0 0; color:#505760; font-size:13px; }
+    .desc { position:relative; margin:16px 0 0; color:#5D646D; font-size:13px; line-height:1.85; }
+    .tags { position:relative; display:flex; flex-wrap:wrap; gap:6px; margin-top:16px; }
+    .tag { padding:4px 8px; color:#6B5527; background:#F7F1E4; border-radius:4px; font-size:11px; }
+    .result { position:relative; margin:18px 0 0; padding:12px 14px; color:#4B5158; background:#FAF8F4; border-radius:7px; font-size:12px; line-height:1.75; }
+    .result strong { color:var(--red); }
+    .actions { position:relative; display:flex; flex-wrap:wrap; gap:10px; margin-top:auto; padding-top:22px; }
+    .btn { display:inline-flex; align-items:center; justify-content:center; padding:9px 13px; border-radius:6px; text-decoration:none; font-size:12px; }
+    .btn.primary { color:#fff; background:var(--red); }
+    .btn.primary:hover { background:var(--red-dark); }
+    .btn.secondary { color:#555D66; border:1px solid #DCD6CC; background:#fff; }
+    .btn.secondary:hover { color:var(--red); border-color:var(--red); }
+    .selection-note { margin-top:26px; padding:20px 22px; color:#626970; background:#fff; border:1px solid var(--line); border-radius:10px; font-size:13px; line-height:1.85; }
+    .selection-note strong { color:var(--ink); }
+    footer { padding:20px 5vw 30px; color:#858A91; text-align:center; font-size:11px; }
+    @media(max-width:850px) { .grid { grid-template-columns:1fr; } .card.featured { grid-column:auto; padding-right:26px; } .featured .number { font-size:72px; right:22px; top:12px; } }
+    @media(max-width:560px) { .topbar { padding:14px 18px; } .hero { padding:32px 18px 24px; } main { padding:22px 14px 40px; } .preview-note { display:block; } .preview-note strong { display:block; margin-bottom:4px; } .card { padding:22px; min-height:0; } .card h3 { font-size:19px; } }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">北京大学 · 集成电路学院</div>
+    <a class="back" href="./ICAlgorithms">返回课程主页</a>
+  </header>
+  <section class="hero">
+    <div class="hero-inner">
+      <p class="eyebrow">Student Project Showcase · Spring 2026</p>
+      <h1>从工程问题到算法实现</h1>
+      <p class="lead">《集成电路工程算法》学生项目精选。学生从科研或工程实践中提出问题，完成数学建模、算法选择、编程实现、实验验证和结果分析。</p>
+      <div class="preview-note"><strong>本地预览，尚未公开</strong><span>本页用于课程内容与展示效果审阅。正式发布前需征得学生作者同意，并处理报告中的学号、联系方式及其他不宜公开的信息。</span></div>
+    </div>
+  </section>
+  <main>
+    <div class="section-head">
+      <div><p class="eyebrow">Selected Work</p><h2>五项代表性课程项目</h2><p>按算法覆盖、工程背景和实验完整性选取。</p></div>
+    </div>
+    <div class="filters" aria-label="按算法类别筛选">
+      <button class="filter active" data-filter="all" type="button">全部项目</button>
+      <button class="filter" data-filter="optimization" type="button">数学规划</button>
+      <button class="filter" data-filter="graph" type="button">图算法与划分</button>
+      <button class="filter" data-filter="system" type="button">芯片与计算系统</button>
+    </div>
+    <section class="grid">
+      <article class="card featured" data-category="optimization system" style="--accent:#C8102E">
+        <span class="number">01</span>
+        <p class="eyebrow">Mathematical Programming · LLM Accelerator</p>
+        <h3>面向 LLM 推理加速器的 Tile 微架构参数与算子映射参数协同优化</h3>
+        <p class="authors">学生作者：高奕鹏</p>
+        <p class="desc">联合优化 PE 阵列、SRAM 分区、存储与 NoC 带宽、microtile 和 collective 选择。采用连续松弛下界、分块坐标下降、通信精确枚举、离散取整与局部搜索，减少昂贵的代理评估。</p>
+        <div class="tags"><span class="tag">分块坐标下降</span><span class="tag">混合整数优化</span><span class="tag">设计空间探索</span></div>
+        <p class="result">在四类负载场景下，Opt-BCD 相对小规模网格搜索的目标值改善幅度为 <strong>2.08%–13.01%</strong>，并给出资源配置与瓶颈分析。</p>
+        <div class="actions"><a class="btn primary" href="/courses/ICAlgorithms-projects/2026-gao-llm-dse.pdf">阅读项目报告 PDF</a></div>
+      </article>
+
+      <article class="card" data-category="optimization" style="--accent:#A58B45">
+        <span class="number">02</span>
+        <p class="eyebrow">Discrete Optimization · Analog Layout</p>
+        <h3>哑单元感知的模拟电路共质心单元布局</h3>
+        <p class="english">Dummy-Aware Common-Centroid Unit-Cell Placement via Discrete Optimization</p>
+        <p class="authors">学生作者：范炜健、郭凯荣</p>
+        <p class="desc">构建质心距离、哑单元数量和二阶矩失配的联合目标，在统一实验框架下比较 CP-SAT、ILP、Z3 Optimize 及成对约简模型。</p>
+        <div class="tags"><span class="tag">ILP</span><span class="tag">CP-SAT</span><span class="tag">SMT</span></div>
+        <p class="result">在 <strong>11 组模拟阵列算例</strong>上比较五类求解模型与构造式参考方法，分析解质量、运行时间和对称约简之间的关系。</p>
+        <div class="actions"><a class="btn primary" href="/courses/ICAlgorithms-projects/2026-fan-common-centroid.pdf">阅读项目报告 PDF</a></div>
+      </article>
+
+      <article class="card" data-category="optimization system" style="--accent:#526D82">
+        <span class="number">03</span>
+        <p class="eyebrow">Combinatorial Optimization · DNN Mapping</p>
+        <h3>空间加速器上的 DNN 映射优化</h3>
+        <p class="english">DNN Mapping Optimization on Spatial Accelerators: Problem Formulation and Algorithm Comparison</p>
+        <p class="authors">学生作者：尹奕涵、张佳兴</p>
+        <p class="desc">建立计算并行、层间通信和张量并行同步的延迟模型，统一比较 ILP、模拟退火、进化策略和 Greedy+Kernighan-Lin 方法。</p>
+        <div class="tags"><span class="tag">模拟退火</span><span class="tag">进化算法</span><span class="tag">KL 划分</span></div>
+        <p class="result">在 <strong>19 组可行配置</strong>上开展统一比较与消融实验，说明建模假设和实验设置会显著影响算法排名。</p>
+        <div class="actions"><a class="btn primary" href="/courses/ICAlgorithms-projects/2026-yin-dnn-mapping.pdf">阅读项目报告 PDF</a><a class="btn secondary" href="https://github.com/mcyinsz/EDA-alg-spatial-mapping" target="_blank" rel="noopener">代码仓库</a></div>
+      </article>
+
+      <article class="card" data-category="graph system" style="--accent:#455A64">
+        <span class="number">04</span>
+        <p class="eyebrow">Hypergraph Partitioning · RTL Simulation</p>
+        <h3>面向多线程事件驱动 RTL 仿真的活动感知划分</h3>
+        <p class="english">Activity-Aware Partitioning for Effective Multi-Threaded Event-Driven RTL Simulation</p>
+        <p class="authors">学生作者：周可行</p>
+        <p class="desc">利用 MinHash 提取运行时活动特征，通过活动感知超图重加权引导线程分配，使静态划分更贴合事件驱动仿真的真实负载。</p>
+        <div class="tags"><span class="tag">超图划分</span><span class="tag">MinHash</span><span class="tag">负载均衡</span></div>
+        <p class="result">在大型 SoC 基准上达到 <strong>200–400 kHz</strong> 仿真速度，相对 Verilator 最高取得 <strong>8.9 倍</strong>加速。</p>
+        <div class="actions"><a class="btn primary" href="/courses/ICAlgorithms-projects/2026-zhou-rtl-partitioning.pdf">阅读项目报告 PDF</a><a class="btn secondary" href="https://github.com/pku-liang/p2sim" target="_blank" rel="noopener">代码仓库</a></div>
+      </article>
+
+      <article class="card" data-category="optimization system" style="--accent:#8D6E63">
+        <span class="number">05</span>
+        <p class="eyebrow">Dynamic Programming · Transformer Approximation</p>
+        <h3>面向 Transformer 非线性运算的分布感知 LUT 近似</h3>
+        <p class="english">Distribution-Aware Optimized LUT Approximation for Transformer Non-linear Operations</p>
+        <p class="authors">学生作者：胡继永、徐若航</p>
+        <p class="desc">将 LUT 断点设计表示为分布加权的分段线性优化，比较均匀分段、曲率感知分段、动态规划优化和 NN-LUT 风格 ReLU 拟合。</p>
+        <div class="tags"><span class="tag">动态规划</span><span class="tag">分段线性近似</span><span class="tag">量化分析</span></div>
+        <p class="result">除函数级误差外，还在 <strong>LLaMA 3.2 3B</strong> 上评估端到端困惑度，说明真实激活分布对 LUT 设计的重要性。</p>
+        <div class="actions"><a class="btn primary" href="/courses/ICAlgorithms-projects/2026-hu-lut-approximation.pdf">阅读项目报告 PDF</a></div>
+      </article>
+    </section>
+    <aside class="selection-note"><strong>展示口径：</strong>以上结果为学生项目报告中的实验结论，网页仅作课程成果展示，不替代对方法正确性和实验复现的独立评审。项目排序用于组织展示，不代表成绩排名。完整代码与复现材料将在取得作者同意后按需整理。</aside>
+  </main>
+  <footer>北京大学 2024 年度研究生课程建设项目 ·《集成电路工程算法》2026 春季学期</footer>
+  <script>
+    const buttons = document.querySelectorAll(".filter");
+    const cards = document.querySelectorAll(".card");
+    buttons.forEach(button => button.addEventListener("click", () => {
+      buttons.forEach(item => item.classList.remove("active"));
+      button.classList.add("active");
+      const filter = button.dataset.filter;
+      cards.forEach(card => card.classList.toggle("hidden", filter !== "all" && !card.dataset.category.split(" ").includes(filter)));
+    }));
+  </script>
+</body>
+</html>

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>集成电路工程算法｜学生专题报告精选</title>
+  <style>
+    :root { --red:#C8102E; --red-dark:#8F0B20; --gold:#D6C696; --ink:#24272D; --muted:#68707A; --line:#E7E2D9; --wash:#F6F4EF; }
+    * { box-sizing:border-box; }
+    body { margin:0; color:var(--ink); background:var(--wash); font-family:"Microsoft YaHei","PingFang SC","Noto Sans CJK SC",Arial,sans-serif; }
+    a { color:inherit; }
+    .topbar { min-height:58px; padding:0 5vw; display:flex; align-items:center; justify-content:space-between; gap:20px; color:#fff; background:linear-gradient(110deg,var(--red-dark),var(--red)); border-bottom:4px solid var(--gold); }
+    .brand { font-size:14px; letter-spacing:.05em; }
+    .back { font-size:13px; text-decoration:none; }
+    .back:hover { text-decoration:underline; }
+    .hero { padding:48px 5vw 36px; background:#fff; border-bottom:1px solid var(--line); }
+    .hero-inner { max-width:1120px; margin:auto; }
+    .eyebrow { margin:0 0 10px; color:var(--red); font-size:12px; font-weight:700; letter-spacing:.13em; text-transform:uppercase; }
+    h1 { max-width:850px; margin:0; font-size:clamp(28px,4vw,46px); line-height:1.28; }
+    .lead { max-width:850px; margin:17px 0 0; color:var(--muted); font-size:15px; line-height:1.9; }
+    .preview-note { display:flex; gap:12px; align-items:flex-start; max-width:1120px; margin:24px auto 0; padding:13px 16px; color:#72561E; background:#FBF6E9; border-left:4px solid var(--gold); font-size:13px; line-height:1.7; }
+    .preview-note strong { white-space:nowrap; }
+    main { max-width:1120px; margin:0 auto; padding:30px 5vw 56px; }
+    .section-head { margin-bottom:20px; }
+    h2 { margin:0; font-size:23px; }
+    .section-head p:not(.eyebrow) { margin:7px 0 0; color:var(--muted); font-size:13px; line-height:1.7; }
+    .grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:20px; }
+    .card { position:relative; display:flex; flex-direction:column; min-height:475px; padding:28px; overflow:hidden; background:#fff; border:1px solid var(--line); border-radius:12px; box-shadow:0 8px 28px rgba(48,35,24,.055); }
+    .card::before { content:""; position:absolute; left:0; top:0; bottom:0; width:5px; background:var(--accent,var(--red)); }
+    .number { position:absolute; right:22px; top:14px; color:#F0EAE0; font-family:Georgia,serif; font-size:76px; line-height:1; pointer-events:none; }
+    .card .eyebrow { position:relative; padding-right:65px; }
+    .card h3 { position:relative; margin:3px 0 0; font-size:23px; line-height:1.52; }
+    .english { position:relative; margin:9px 0 0; color:#8A8F96; font-family:Georgia,serif; font-size:13px; line-height:1.55; }
+    .meta { position:relative; display:flex; flex-wrap:wrap; gap:8px 16px; margin:16px 0 0; color:#505760; font-size:13px; }
+    .desc { position:relative; margin:17px 0 0; color:#5D646D; font-size:13px; line-height:1.85; }
+    .topics { position:relative; margin:18px 0 0; padding:0; list-style:none; }
+    .topics li { position:relative; margin:8px 0; padding-left:15px; color:#4F565F; font-size:12px; line-height:1.65; }
+    .topics li::before { content:""; position:absolute; left:0; top:.68em; width:5px; height:5px; border-radius:50%; background:var(--gold); }
+    .tags { position:relative; display:flex; flex-wrap:wrap; gap:6px; margin-top:17px; }
+    .tag { padding:4px 8px; color:#6B5527; background:#F7F1E4; border-radius:4px; font-size:11px; }
+    .actions { position:relative; margin-top:auto; padding-top:24px; }
+    .btn { display:inline-flex; align-items:center; justify-content:center; padding:10px 15px; color:#fff; background:var(--red); border-radius:6px; text-decoration:none; font-size:12px; }
+    .btn:hover { background:var(--red-dark); }
+    .teaching { display:grid; grid-template-columns:180px 1fr; gap:24px; margin-top:26px; padding:23px 25px; background:#fff; border:1px solid var(--line); border-radius:10px; }
+    .teaching h2 { color:var(--red); font-size:18px; }
+    .teaching p { margin:0; color:#626970; font-size:13px; line-height:1.85; }
+    footer { padding:20px 5vw 30px; color:#858A91; text-align:center; font-size:11px; }
+    @media(max-width:800px) { .grid { grid-template-columns:1fr; } .card { min-height:0; } .teaching { grid-template-columns:1fr; gap:10px; } }
+    @media(max-width:560px) { .topbar { padding:14px 18px; } .hero { padding:32px 18px 25px; } main { padding:24px 14px 40px; } .preview-note { display:block; } .preview-note strong { display:block; margin-bottom:4px; } .card { padding:23px; } .card h3 { font-size:20px; } }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">北京大学 · 集成电路学院</div>
+    <a class="back" href="./ICAlgorithms">返回课程主页</a>
+  </header>
+  <section class="hero">
+    <div class="hero-inner">
+      <p class="eyebrow">Flipped Classroom · Student Presentations · Spring 2026</p>
+      <h1>学生主讲：从理解算法到拓展课程内容</h1>
+      <p class="lead">《集成电路工程算法》设置学生专题报告与互评环节。学生围绕课程相关算法开展扩展阅读、推导整理和课堂讲解，并进一步讨论其在集成电路工程问题中的应用。</p>
+      <div class="preview-note"><strong>本地预览，尚未公开</strong><span>本页用于课程内容与展示效果审阅。正式发布前需征得学生作者同意，并检查报告中的个人信息和第三方素材使用范围。</span></div>
+    </div>
+  </section>
+  <main>
+    <div class="section-head">
+      <p class="eyebrow">Selected Presentations</p>
+      <h2>学生专题报告精选</h2>
+      <p>选取内容结构完整、具有独立整理和工程联系的报告。展示顺序不代表成绩排名。</p>
+    </div>
+    <section class="grid">
+      <article class="card" style="--accent:#C8102E">
+        <span class="number">01</span>
+        <p class="eyebrow">Mathematical Programming · Optimization</p>
+        <h3>牛顿法与拟牛顿法</h3>
+        <p class="english">Newton and Quasi-Newton Methods</p>
+        <div class="meta"><span>学生作者：刘佳奇</span><span>PDF · 20页</span></div>
+        <p class="desc">从经典牛顿法出发，梳理修正牛顿法、非精确牛顿法与拟牛顿更新，并联系芯片布局和合法化问题讨论算法选择。</p>
+        <ul class="topics">
+          <li>牛顿法的收敛条件、计算代价与稳定化策略</li>
+          <li>秩一与秩二更新、L-BFGS及有界变量处理</li>
+          <li>Placement建模与拟牛顿法工程应用</li>
+        </ul>
+        <div class="tags"><span class="tag">牛顿法</span><span class="tag">拟牛顿法</span><span class="tag">L-BFGS</span><span class="tag">芯片布局</span></div>
+        <div class="actions"><a class="btn" href="/courses/ICAlgorithms-presentations/2026-liu-newton-quasi-newton.pdf">阅读报告 PDF</a></div>
+      </article>
+      <article class="card" style="--accent:#A58B45">
+        <span class="number">02</span>
+        <p class="eyebrow">Numerical Analysis · Heat Equation</p>
+        <h3>热传导方程的显式差分与克兰克—尼科尔森法</h3>
+        <p class="english">Finite-Difference Methods for the Heat Equation</p>
+        <div class="meta"><span>学生作者：吴飞扬</span><span>PDF · 24页</span></div>
+        <p class="desc">围绕热传导方程的数值离散，比较显式差分和克兰克—尼科尔森格式，结合稳定性条件、线性方程组求解和数值实验说明方法特点。</p>
+        <ul class="topics">
+          <li>时间与空间离散、差分格式和截断误差</li>
+          <li>显式格式稳定性约束与隐式格式求解</li>
+          <li>温度场数值结果及其芯片热分析联系</li>
+        </ul>
+        <div class="tags"><span class="tag">有限差分</span><span class="tag">Crank–Nicolson</span><span class="tag">稳定性</span><span class="tag">热分析</span></div>
+        <div class="actions"><a class="btn" href="/courses/ICAlgorithms-presentations/2026-wu-feiyang-heat-explicit.pdf">阅读报告 PDF</a></div>
+      </article>
+    </section>
+    <aside class="teaching">
+      <h2>在课程教学中的作用</h2>
+      <p>学生专题报告把部分拓展内容由教师讲授转化为学生自主研读和课堂分享。报告不仅复述算法步骤，还需要整理推导、比较方法并说明工程背景。课堂互评进一步促使听讲学生参与讨论，形成教师课件之外的补充学习资源。</p>
+    </aside>
+  </main>
+  <footer>北京大学 2024 年度研究生课程建设项目 ·《集成电路工程算法》2026 春季学期</footer>
+</body>
+</html>

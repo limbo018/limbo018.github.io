@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>集成电路工程算法｜交互式课程知识图谱</title>
+  <style>
+    :root {
+      --pku-red: #C8102E;
+      --pku-red-dark: #8F0B20;
+      --gold: #D6C696;
+      --gold-dark: #A58B45;
+      --ink: #20242A;
+      --muted: #68707C;
+      --line: #E6E2DA;
+      --paper: #FFFFFF;
+      --wash: #F7F5F0;
+      --soft-red: #FBEDEF;
+      --soft-gold: #F7F2E6;
+      --shadow: 0 12px 36px rgba(48, 35, 24, 0.08);
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; min-height: 100%; }
+    body {
+      font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", Arial, sans-serif;
+      color: var(--ink);
+      background: var(--wash);
+      overflow: hidden;
+    }
+    button, input { font: inherit; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    button:focus-visible, a:focus-visible, input:focus-visible {
+      outline: 3px solid rgba(200, 16, 46, 0.22);
+      outline-offset: 2px;
+    }
+    .topbar {
+      height: 58px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 28px;
+      color: #fff;
+      background: linear-gradient(112deg, var(--pku-red-dark), var(--pku-red));
+      border-bottom: 4px solid var(--gold);
+    }
+    .brand { display: flex; align-items: center; gap: 12px; font-size: 14px; letter-spacing: 0.04em; }
+    .seal {
+      width: 30px; height: 30px; border: 1px solid rgba(255,255,255,.72); border-radius: 50%;
+      display: grid; place-items: center; font-family: serif; font-size: 12px; letter-spacing: -1px;
+    }
+    .back { color: #fff; text-decoration: none; font-size: 13px; opacity: .94; }
+    .back:hover { opacity: 1; text-decoration: underline; }
+    .page { height: calc(100vh - 58px); display: flex; flex-direction: column; }
+    .intro {
+      display: flex; justify-content: space-between; align-items: flex-end; gap: 24px;
+      padding: 22px 28px 18px; background: var(--paper); border-bottom: 1px solid var(--line);
+    }
+    .eyebrow {
+      margin: 0 0 7px; color: var(--pku-red); font-size: 12px; font-weight: 700;
+      letter-spacing: .12em; text-transform: uppercase;
+    }
+    h1 { margin: 0; font-size: clamp(24px, 2.5vw, 36px); line-height: 1.2; letter-spacing: .02em; }
+    .subtitle { margin: 8px 0 0; color: var(--muted); font-size: 14px; line-height: 1.7; }
+    .stats { display: flex; gap: 24px; flex: 0 0 auto; }
+    .stat { text-align: right; }
+    .stat strong { display: block; color: var(--pku-red); font-family: Georgia, serif; font-size: 28px; line-height: 1; }
+    .stat span { display: block; margin-top: 6px; color: var(--muted); font-size: 12px; }
+    .workspace {
+      flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) 326px;
+      gap: 16px; padding: 16px 20px 20px;
+    }
+    .map-card, .details {
+      min-height: 0; background: var(--paper); border: 1px solid var(--line); border-radius: 12px;
+      box-shadow: var(--shadow);
+    }
+    .map-card { display: flex; flex-direction: column; overflow: hidden; }
+    .toolbar {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 12px 14px;
+      border-bottom: 1px solid var(--line); background: #FFFEFC;
+    }
+    .search-box { position: relative; flex: 1 1 210px; max-width: 360px; }
+    .search-box svg { position: absolute; left: 11px; top: 10px; width: 16px; height: 16px; color: #8B8F96; }
+    .search-box input {
+      width: 100%; height: 36px; padding: 0 12px 0 34px; border: 1px solid #DDD8CE;
+      border-radius: 7px; color: var(--ink); background: #fff; font-size: 13px;
+    }
+    .btn {
+      height: 36px; padding: 0 12px; border: 1px solid #DDD8CE; border-radius: 7px;
+      color: #444B54; background: #fff; cursor: pointer; font-size: 12px; white-space: nowrap;
+    }
+    .btn:hover { color: var(--pku-red); border-color: var(--pku-red); background: var(--soft-red); }
+    .btn.primary { color: #fff; border-color: var(--pku-red); background: var(--pku-red); }
+    .btn.primary:hover { background: var(--pku-red-dark); }
+    .canvas-wrap {
+      position: relative; flex: 1; min-height: 420px; overflow: hidden;
+      background-color: #FBFAF7;
+      background-image: radial-gradient(#D8D2C6 0.75px, transparent 0.75px);
+      background-size: 20px 20px;
+    }
+    #mapSvg { width: 100%; height: 100%; display: block; cursor: grab; user-select: none; }
+    #mapSvg.dragging { cursor: grabbing; }
+    .link { fill: none; stroke-width: 1.35; opacity: .48; }
+    .node { cursor: pointer; }
+    .node-bg { stroke-width: 1.2; filter: drop-shadow(0 3px 5px rgba(45,35,25,.06)); }
+    .node:hover .node-bg { stroke-width: 2; filter: drop-shadow(0 5px 8px rgba(45,35,25,.12)); }
+    .node.selected .node-bg { stroke-width: 2.5; }
+    .node.match .node-bg { stroke: #C8102E; stroke-width: 3; }
+    .node-name { fill: var(--ink); font-size: 13px; font-weight: 650; pointer-events: none; }
+    .node.root .node-name { fill: #fff; font-size: 17px; }
+    .node-meta { fill: #7D8188; font-size: 10px; pointer-events: none; }
+    .node.root .node-meta { fill: rgba(255,255,255,.78); }
+    .toggle { cursor: pointer; }
+    .toggle circle { fill: #fff; stroke-width: 1.2; }
+    .toggle text { font-size: 14px; font-weight: 700; text-anchor: middle; pointer-events: none; }
+    .zoom-stack {
+      position: absolute; right: 14px; bottom: 42px; display: flex; flex-direction: column;
+      overflow: hidden; border: 1px solid #DDD8CE; border-radius: 8px; box-shadow: 0 5px 18px rgba(0,0,0,.07);
+    }
+    .zoom-stack button {
+      width: 38px; height: 36px; border: 0; border-bottom: 1px solid #E7E2D9;
+      color: #4C525A; background: #fff; cursor: pointer; font-size: 18px;
+    }
+    .zoom-stack button:last-child { border-bottom: 0; font-size: 12px; }
+    .zoom-stack button:hover { color: var(--pku-red); background: var(--soft-red); }
+    .canvas-note {
+      position: absolute; left: 14px; bottom: 12px; padding: 6px 9px; border-radius: 5px;
+      color: #737981; background: rgba(255,255,255,.88); font-size: 11px; pointer-events: none;
+    }
+    .module-legend {
+      display: flex; flex-wrap: wrap; gap: 6px; padding: 9px 14px; border-top: 1px solid var(--line);
+      background: #fff;
+    }
+    .legend-btn {
+      display: inline-flex; align-items: center; gap: 6px; padding: 5px 8px; border: 0;
+      border-radius: 5px; color: #555C64; background: transparent; cursor: pointer; font-size: 11px;
+    }
+    .legend-btn:hover { background: var(--wash); color: var(--ink); }
+    .legend-dot { width: 7px; height: 7px; border-radius: 50%; }
+    .details { padding: 22px 22px 18px; overflow-y: auto; }
+    .details .eyebrow { margin-top: 3px; }
+    .details h2 { margin: 0 0 12px; font-size: 23px; line-height: 1.4; }
+    .detail-desc { margin: 0; color: #5D646D; font-size: 13px; line-height: 1.85; }
+    .detail-section { margin-top: 22px; padding-top: 17px; border-top: 1px solid var(--line); }
+    .detail-section h3 { margin: 0 0 10px; color: var(--pku-red); font-size: 12px; letter-spacing: .08em; }
+    .detail-section ul { margin: 0; padding-left: 18px; color: #4F565F; font-size: 13px; line-height: 1.8; }
+    .detail-section li + li { margin-top: 5px; }
+    .resource-link {
+      display: inline-flex; align-items: center; margin-top: 20px; padding: 10px 13px;
+      color: #fff; background: var(--pku-red); border-radius: 6px; text-decoration: none; font-size: 12px;
+    }
+    .resource-link:hover { background: var(--pku-red-dark); }
+    .detail-footer { margin-top: 24px; color: #92969B; font-size: 11px; line-height: 1.7; }
+    .search-status { color: var(--muted); font-size: 11px; white-space: nowrap; }
+    @media (max-width: 980px) {
+      body { overflow: auto; }
+      .page { height: auto; min-height: calc(100vh - 58px); }
+      .workspace { grid-template-columns: 1fr; }
+      .map-card { min-height: 68vh; }
+      .details { min-height: 280px; }
+      .stats { display: none; }
+    }
+    @media (max-width: 620px) {
+      .topbar { padding: 0 15px; }
+      .brand span:last-child { display: none; }
+      .intro { padding: 18px 16px 14px; }
+      .workspace { padding: 10px; }
+      .toolbar { align-items: stretch; }
+      .search-box { max-width: none; flex-basis: 100%; }
+      .btn { flex: 1; }
+      .canvas-wrap { min-height: 500px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="seal">PKU</span><span>北京大学 · 集成电路学院</span></div>
+    <a class="back" href="./ICAlgorithms">返回课程主页</a>
+  </header>
+  <main class="page">
+    <section class="intro">
+      <div>
+        <p class="eyebrow">Online Learning Resource · Interactive Knowledge Map</p>
+        <h1>集成电路工程算法</h1>
+        <p class="subtitle">从数学方法到集成电路工程应用，沿着知识路径展开课程内容。</p>
+      </div>
+      <div class="stats" aria-label="知识图谱统计">
+        <div class="stat"><strong>5</strong><span>课程模块</span></div>
+        <div class="stat"><strong id="topicCount">—</strong><span>知识节点</span></div>
+        <div class="stat"><strong>4</strong><span>核心能力</span></div>
+      </div>
+    </section>
+
+    <section class="workspace">
+      <div class="map-card">
+        <div class="toolbar">
+          <div class="search-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-4-4"></path></svg>
+            <input id="searchInput" type="search" placeholder="搜索算法或应用，例如 ADMM、网络流、热分析" aria-label="搜索知识节点">
+          </div>
+          <span id="searchStatus" class="search-status"></span>
+          <button id="expandAll" class="btn" type="button">展开全部</button>
+          <button id="collapseAll" class="btn" type="button">收起细节</button>
+          <button id="fitView" class="btn" type="button">适应画布</button>
+          <button id="fullscreen" class="btn primary" type="button">全屏浏览</button>
+        </div>
+        <div id="canvasWrap" class="canvas-wrap">
+          <svg id="mapSvg" role="img" aria-label="集成电路工程算法交互式知识图谱">
+            <g id="viewport"><g id="links"></g><g id="nodes"></g></g>
+          </svg>
+          <div class="zoom-stack" aria-label="缩放控制">
+            <button id="zoomIn" type="button" title="放大" aria-label="放大">＋</button>
+            <button id="zoomOut" type="button" title="缩小" aria-label="缩小">−</button>
+            <button id="zoomReset" type="button" title="适应画布" aria-label="适应画布">1:1</button>
+          </div>
+          <div class="canvas-note">拖动平移 · 滚轮缩放 · 点击节点查看详情 · 点击 ± 展开或收起</div>
+        </div>
+        <div id="moduleLegend" class="module-legend" aria-label="按课程模块浏览"></div>
+      </div>
+      <aside id="details" class="details" aria-live="polite"></aside>
+    </section>
+  </main>
+
+  <script>
+    const courseData = {
+      name: "集成电路工程算法",
+      meta: "课程知识图谱",
+      desc: "面向集成电路设计、器件工艺、芯片设计自动化和计算系统中的工程问题，建立数学建模、算法选择、编程实现和实验验证之间的连接。",
+      points: ["数学规划及可满足性求解", "图论算法", "机器学习算法", "数值分析与微分方程求解"],
+      applications: ["电路与系统优化", "器件与工艺仿真", "芯片设计自动化", "计算系统架构探索"],
+      children: [
+        {
+          name: "数学规划与可满足性求解", meta: "13 学时", color: "#C8102E",
+          desc: "将集成电路工程问题表达为变量、约束与目标函数，利用连续优化、离散优化和可满足性求解获得可行解或最优解。",
+          points: ["优化建模", "最优性条件", "迭代算法", "约束处理"],
+          applications: ["布局布线", "物理优化", "指令调度", "设计空间探索"],
+          link: "/courses/ICAlgorithms-slides/03.3-ConvexOpt.pdf",
+          children: [
+            {
+              name: "凸优化基础",
+              desc: "以凸集、凸函数和最优性理论为基础，判断问题性质并构造具有全局最优保证的求解方法。",
+              points: ["凸集与凸函数", "对偶理论与强弱对偶", "KKT 最优性条件"],
+              applications: ["数据拟合", "资源分配", "电路优化"],
+              link: "/courses/ICAlgorithms-slides/03.1-ConvexSet.pdf",
+              children: [
+                { name: "凸集与凸函数", desc: "识别优化问题的凸性，理解凸组合、凸包、共轭函数和次梯度等概念。", points: ["凸性判别", "共轭函数", "次梯度"] },
+                { name: "最优性与对偶理论", desc: "通过对偶问题刻画原问题的下界与最优条件，为算法设计和终止判据提供依据。", points: ["拉格朗日对偶", "强弱对偶", "KKT 条件"] }
+              ]
+            },
+            {
+              name: "线性与整数规划",
+              desc: "处理线性目标、线性约束以及离散决策变量，是工程调度和组合优化的重要建模工具。",
+              points: ["线性规划 LP", "整数线性规划 ILP", "分支定界"],
+              applications: ["任务调度", "工程布线", "资源分配"],
+              children: [
+                { name: "LP 与对偶问题", desc: "研究线性规划的几何结构、对偶关系及基本求解思想。", points: ["标准形与可行域", "单纯形法", "内点法"] },
+                { name: "ILP 与分支定界", desc: "通过松弛、分支和界估计系统搜索离散解空间。", points: ["0-1 决策变量", "LP 松弛", "剪枝策略"], applications: ["调度问题", "共质心单元布局"] }
+              ]
+            },
+            {
+              name: "无约束与加速算法",
+              desc: "利用梯度、二阶信息和动量加速目标函数优化，并比较不同算法的收敛性质与计算代价。",
+              points: ["梯度下降", "牛顿与拟牛顿", "Nesterov 加速"],
+              applications: ["模型训练", "大规模数值优化"],
+              children: [
+                { name: "梯度与次梯度方法", desc: "面向可微及不可微问题，分析步长、收敛速度和停止条件。", points: ["最速下降", "次梯度下降", "步长选择"] },
+                { name: "牛顿与拟牛顿法", desc: "利用曲率信息构造下降方向，在收敛速度和每次迭代代价之间权衡。", points: ["Hessian 矩阵", "阻尼牛顿法", "BFGS 与 L-BFGS"] },
+                { name: "Nesterov 加速", desc: "通过动量外推改善一阶方法的收敛速率，理解加速机制与参数设置。", points: ["动量项", "外推序列", "加速收敛"] }
+              ]
+            },
+            {
+              name: "约束与复合优化",
+              desc: "将复杂约束或复合目标分解为可高效求解的子问题，适用于大规模结构化和分布式优化。",
+              points: ["对偶算法", "增广拉格朗日法", "交替方向乘子法"],
+              applications: ["LASSO 求解", "指令调度", "物理设计优化"],
+              children: [
+                { name: "对偶算法", desc: "在对偶空间组织迭代，通过原问题与对偶问题之间的联系求解约束优化。", points: ["对偶上升", "原始变量恢复", "收敛判据"], link: "/courses/ICAlgorithms-slides/03.9-DualAlg.pdf" },
+                { name: "增广拉格朗日法 ALM", desc: "结合对偶上升和二次罚项，提高约束优化的数值稳定性。", points: ["罚参数", "乘子更新", "约束残差"], link: "/courses/ICAlgorithms-slides/03.10-ALM.pdf" },
+                { name: "ADMM 算法", desc: "把目标分解为多个子问题并协调一致性约束，兼顾可分解性与收敛性。", points: ["变量分裂", "子问题求解", "原始与对偶残差"] },
+                { name: "近似点梯度法", desc: "将光滑项梯度步与非光滑项邻近算子结合，处理正则化复合优化。", points: ["邻近算子", "软阈值", "LASSO 求解"] }
+              ]
+            },
+            {
+              name: "SAT / SMT 求解",
+              desc: "把离散设计约束转换为布尔可满足性或理论公式，借助现代求解器判断可行性并构造满足约束的解。",
+              points: ["布尔公式与 CNF", "DPLL 与冲突驱动学习", "SMT 理论求解"],
+              applications: ["逻辑验证", "等价性检查", "离散设计约束"],
+              children: [
+                { name: "SAT 基础与搜索", desc: "理解合取范式、布尔赋值、回溯搜索和单位传播。", points: ["CNF 表达", "DPLL", "单位传播"] },
+                { name: "CDCL 与现代求解器", desc: "通过冲突分析、子句学习和非时序回溯提升搜索效率。", points: ["冲突分析", "子句学习", "决策启发式"] },
+                { name: "SMT 与工程建模", desc: "在布尔逻辑基础上结合算术、位向量和数组等理论表达复杂工程约束。", points: ["线性算术", "位向量", "理论组合"] }
+              ]
+            }
+          ]
+        },
+        {
+          name: "图论算法", meta: "12 学时", color: "#A58B45",
+          desc: "以图结构描述连接、依赖和分配关系，研究流、路径、匹配、分割与同构等算法及其集成电路应用。",
+          points: ["图建模", "网络流", "组合结构", "复杂度分析"],
+          applications: ["工程布线", "电路划分", "任务分配", "结构比较"],
+          link: "/courses/ICAlgorithms-slides/04.1-NetworkFlow.pdf",
+          children: [
+            {
+              name: "图论基础",
+              desc: "建立图、路径、连通性、割和树等基本概念，为算法建模与正确性分析奠定基础。",
+              points: ["有向图与无向图", "路径与连通性", "割集与树"],
+              children: [
+                { name: "路径与连通性", desc: "分析节点之间的可达关系和最短路径，支撑布线与依赖分析。", points: ["最短路径", "连通分量", "拓扑关系"] },
+                { name: "割、流与网络", desc: "以容量网络表达传输和分配问题，理解流守恒与容量约束。", points: ["容量约束", "流守恒", "割容量"] }
+              ]
+            },
+            {
+              name: "网络流",
+              desc: "研究容量网络上的可行流和最大流，利用最大流最小割定理连接算法结果与组合结构。",
+              points: ["最大流最小割", "增广路", "网络建模"],
+              applications: ["工程布线", "资源调度", "社交网络分析"],
+              link: "/courses/ICAlgorithms-slides/04.1-NetworkFlow.pdf",
+              children: [
+                { name: "最大流与最小割", desc: "理解最大流值与最小割容量的等价关系及其工程含义。", points: ["残量网络", "增广路径", "最小割构造"] },
+                { name: "最大流算法", desc: "比较不同增广路策略及其复杂度，掌握从问题到网络模型的转换。", points: ["Ford-Fulkerson", "Edmonds-Karp", "复杂度分析"] }
+              ]
+            },
+            {
+              name: "匹配与任务分配",
+              desc: "在二部图等结构上寻找满足约束的对象配对，将分配关系转化为图算法问题。",
+              points: ["二部图匹配", "增广路", "分配建模"],
+              applications: ["任务分配优化", "资源映射"],
+              children: [
+                { name: "二部图匹配", desc: "利用增广路和网络流等方法求解最大匹配。", points: ["交错路径", "增广路", "最大匹配"] },
+                { name: "分配问题建模", desc: "把任务、资源和约束映射为图模型，并解释最优解的实际意义。", points: ["权重建模", "可行性约束", "最优分配"] }
+              ]
+            },
+            {
+              name: "图分割与社区检测",
+              desc: "将大规模图划分为规模均衡且连接代价较小的子图，识别模块边界与社区结构。",
+              points: ["割代价", "规模约束", "层次划分"],
+              applications: ["电路划分", "并行计算", "社区检测"],
+              children: [
+                { name: "图分割", desc: "在子图规模约束下最小化跨分区连接，支持电路划分与任务分解。", points: ["最小割", "平衡约束", "多级思想"] },
+                { name: "社区检测", desc: "依据连接密度识别网络中的社区结构，理解划分质量的评价方式。", points: ["模块度", "局部结构", "划分质量"] }
+              ]
+            },
+            {
+              name: "图同构",
+              desc: "判断两个图在节点重标号意义下是否结构等价，连接组合搜索与电路结构比较。",
+              points: ["节点不变量", "搜索与剪枝", "结构等价"],
+              applications: ["电路结构比较", "模式识别"],
+              children: [
+                { name: "同构判定", desc: "利用度序列、邻接关系及细化策略缩小候选映射空间。", points: ["度序列", "颜色细化", "映射搜索"] }
+              ]
+            }
+          ]
+        },
+        {
+          name: "机器学习算法", meta: "10 学时", color: "#8D6E63",
+          desc: "从数据中学习电路与系统规律，构建性能预测、分类和设计空间探索模型，并关注模型的训练、验证与泛化。",
+          points: ["监督学习", "神经网络", "模型评估", "集成电路应用"],
+          applications: ["性能建模", "设计空间探索", "智能 EDA"],
+          children: [
+            {
+              name: "经典监督学习",
+              desc: "针对分类与回归任务建立可解释、可训练的基础模型，理解损失函数和决策边界。",
+              points: ["逻辑回归", "支持向量机", "随机森林"],
+              children: [
+                { name: "逻辑回归", desc: "以概率模型处理分类问题，连接线性模型、损失函数与数值优化。", points: ["Sigmoid 函数", "交叉熵", "分类边界"] },
+                { name: "支持向量机", desc: "通过间隔最大化和核方法构造分类器，理解对偶与正则化思想。", points: ["最大间隔", "支持向量", "核函数"] },
+                { name: "随机森林", desc: "利用多棵决策树的集成降低方差并提高预测稳定性。", points: ["决策树", "Bagging", "特征重要性"] }
+              ]
+            },
+            {
+              name: "神经网络与反向传播",
+              desc: "通过多层可微变换表达复杂非线性关系，并利用链式法则高效计算训练梯度。",
+              points: ["前向传播", "计算图", "反向传播"],
+              children: [
+                { name: "多层神经网络", desc: "理解网络层、激活函数和表达能力，建立从输入到预测的计算过程。", points: ["全连接层", "激活函数", "非线性表达"] },
+                { name: "反向传播", desc: "在计算图上应用链式法则，将输出误差逐层传递并更新参数。", points: ["链式法则", "梯度计算", "参数更新"] },
+                { name: "训练与泛化", desc: "通过数据划分、正则化和模型选择控制过拟合，评价模型泛化能力。", points: ["训练集与验证集", "正则化", "过拟合诊断"] }
+              ]
+            },
+            {
+              name: "集成电路中的机器学习",
+              desc: "把电路结构、工艺参数和设计指标组织为数据样本，辅助设计质量预测和优化决策。",
+              points: ["特征构建", "代理模型", "主动采样"],
+              applications: ["性能预测", "设计空间探索", "智能优化"],
+              children: [
+                { name: "性能建模与预测", desc: "利用学习模型近似高成本仿真或评估过程，加速设计反馈。", points: ["特征工程", "回归模型", "预测误差"] },
+                { name: "设计空间探索", desc: "结合预测模型与采样策略，在大规模候选设计中寻找高质量方案。", points: ["候选生成", "不确定性", "迭代采样"] }
+              ]
+            }
+          ]
+        },
+        {
+          name: "数值分析与微分方程", meta: "12 学时", color: "#526D82",
+          desc: "研究连续数学问题的离散近似、数值稳定性和计算误差，为电路、器件、热和工艺仿真提供可计算的算法。",
+          points: ["误差与稳定性", "数值积分", "常微分方程", "偏微分方程"],
+          applications: ["SPICE", "器件仿真", "热分析", "多物理场仿真"],
+          children: [
+            {
+              name: "误差分析",
+              desc: "辨别截断误差和舍入误差，评价算法的稳定性、收敛性及仿真结果可信度。",
+              points: ["截断误差", "舍入误差", "稳定性与收敛性"],
+              applications: ["仿真精度评估", "结果可信度分析"],
+              children: [
+                { name: "误差来源与传播", desc: "分析数学离散和有限精度计算引入的误差及其累积方式。", points: ["截断误差", "舍入误差", "误差传播"] },
+                { name: "稳定性与收敛性", desc: "判断误差是否受控以及离散解能否逼近真实解。", points: ["条件数", "数值稳定", "收敛阶"] }
+              ]
+            },
+            {
+              name: "数值积分",
+              desc: "用有限采样和加权求和近似定积分，比较不同求积公式的精度与计算成本。",
+              points: ["梯形法", "Simpson 法", "高斯积分", "自适应积分"],
+              applications: ["电容计算", "功耗估计"],
+              children: [
+                { name: "梯形法与 Simpson 法", desc: "通过低阶插值构造复合求积公式并分析误差阶。", points: ["插值求积", "复合公式", "误差估计"] },
+                { name: "Gauss 型求积", desc: "优化节点和权重，以较少采样获得高代数精度。", points: ["正交多项式", "求积节点", "代数精度"] },
+                { name: "自适应积分", desc: "根据局部误差动态细分区间，在精度和计算量之间取得平衡。", points: ["局部误差", "区间细分", "终止准则"] }
+              ]
+            },
+            {
+              name: "数值微分",
+              desc: "利用函数在邻近点的取值近似导数，服务于灵敏度分析和小信号模型计算。",
+              points: ["前向与后向差分", "中心差分", "高阶差分"],
+              applications: ["跨导计算", "小信号分析"],
+              children: [
+                { name: "基本差分格式", desc: "比较前向、后向和中心差分的截断误差与适用范围。", points: ["Taylor 展开", "差商", "误差阶"] },
+                { name: "高阶差分与灵敏度", desc: "构造更高精度的导数近似，并用于参数变化对电路响应的估计。", points: ["高阶格式", "步长选择", "灵敏度估计"] }
+              ]
+            },
+            {
+              name: "常微分方程求解",
+              desc: "对动态系统的时间演化进行离散积分，处理电路瞬态分析中的精度、稳定性和步长问题。",
+              points: ["欧拉法", "Runge-Kutta 方法", "隐式方法"],
+              applications: ["电路瞬态仿真", "动态系统分析"],
+              children: [
+                { name: "欧拉法与改进欧拉法", desc: "建立基本时间推进格式，理解显式更新和局部截断误差。", points: ["显式欧拉", "预测校正", "时间步长"] },
+                { name: "Runge-Kutta 方法", desc: "通过多级函数评价提高时间积分精度，比较经典格式的阶数与开销。", points: ["多级格式", "经典 RK4", "误差控制"] },
+                { name: "隐式方法与刚性", desc: "针对刚性动态系统采用隐式推进，提高数值稳定性。", points: ["后向欧拉", "刚性问题", "非线性方程求解"] }
+              ]
+            },
+            {
+              name: "偏微分方程数值解",
+              desc: "将空间微分算子和边界条件离散为代数系统，求解器件、热、电磁和工艺中的场分布。",
+              points: ["有限差分 FDM", "有限元 FEM", "有限体积 FVM", "多物理场耦合"],
+              applications: ["器件仿真", "热分析", "电磁仿真", "工艺模拟"],
+              children: [
+                { name: "有限差分 FDM", desc: "在规则网格上以差分代替微分，构造泊松方程和热传导方程等离散格式。", points: ["网格离散", "边界条件", "显式与隐式格式"] },
+                { name: "有限元 FEM", desc: "基于变分形式和分片基函数处理复杂几何与一般边界条件。", points: ["弱形式", "单元装配", "基函数"] },
+                { name: "有限体积 FVM", desc: "在控制体上保持守恒关系，适合流体、热和输运问题。", points: ["控制体", "通量守恒", "离散方程"] },
+                { name: "多物理场耦合", desc: "组织电、热、力和工艺场之间的数据交换与迭代求解。", points: ["场间耦合", "迭代协调", "收敛判断"] }
+              ]
+            }
+          ]
+        },
+        {
+          name: "集成电路工程应用", meta: "问题牵引", color: "#455A64",
+          desc: "以真实集成电路问题检验算法选择是否正确、实现是否有效以及实验结果是否可信，形成从问题到算法的完整训练。",
+          points: ["问题抽象", "算法选择", "编程验证", "实验分析"],
+          applications: ["课程大作业", "科研问题求解"],
+          link: "/courses/ICAlgorithms-projects/course-project-instructions-2026.pdf",
+          children: [
+            {
+              name: "电路与系统设计",
+              desc: "把电路和架构中的约束与指标转化为可计算模型，利用优化、图算法和数值方法辅助设计。",
+              points: ["SPICE 电路分析", "布局布线", "物理优化", "架构探索"],
+              children: [
+                { name: "电路分析 SPICE", desc: "通过数值积分、非线性方程求解和灵敏度分析模拟电路动态行为。", points: ["瞬态分析", "小信号分析", "数值收敛"] },
+                { name: "布局布线与物理优化", desc: "利用数学规划和图算法处理位置、连接、时序和拥塞等目标与约束。", points: ["布局建模", "路径规划", "多目标优化"] },
+                { name: "计算系统设计空间探索", desc: "结合优化与学习模型搜索架构参数，权衡性能、功耗和面积。", points: ["参数建模", "搜索策略", "性能评估"] }
+              ]
+            },
+            {
+              name: "器件与工艺仿真",
+              desc: "通过微分方程和多物理场模型描述器件输运、热效应及工艺演化，并利用数值离散获得可解释结果。",
+              points: ["MOSFET / BJT 建模", "热分析", "电磁仿真", "工艺模拟"],
+              children: [
+                { name: "器件建模 MOSFET / BJT", desc: "将载流子输运和电势分布表达为耦合方程，研究网格、边界与收敛性。", points: ["漂移扩散", "泊松方程", "边界条件"] },
+                { name: "热分析与热点", desc: "求解热传导方程，定位温度热点并分析功耗和散热条件的影响。", points: ["热传导", "稳态与瞬态", "热点识别"] },
+                { name: "互连与封装电磁仿真", desc: "利用场求解算法分析互连和封装中的电磁响应及寄生效应。", points: ["场离散", "寄生参数", "尺度与精度"] },
+                { name: "工艺模拟", desc: "模拟扩散、沉积等工艺过程，理解数值格式对形貌和杂质分布预测的影响。", points: ["扩散方程", "移动边界", "工艺参数"] }
+              ]
+            }
+          ]
+        }
+      ]
+    };
+
+    const svgNS = "http://www.w3.org/2000/svg";
+    const svg = document.getElementById("mapSvg");
+    const viewport = document.getElementById("viewport");
+    const linksLayer = document.getElementById("links");
+    const nodesLayer = document.getElementById("nodes");
+    const canvasWrap = document.getElementById("canvasWrap");
+    const details = document.getElementById("details");
+    const searchInput = document.getElementById("searchInput");
+    const searchStatus = document.getElementById("searchStatus");
+    const allNodes = [];
+    const expanded = new Set();
+    let selectedId = "root";
+    let searchTerm = "";
+    let visibleNodes = [];
+    let view = { x: 30, y: 30, k: 1 };
+
+    function prepare(node, parent = null, depth = 0, moduleColor = "#C8102E", moduleName = "课程总览") {
+      node.id = parent ? `${parent.id}-${parent.children.indexOf(node)}` : "root";
+      node.parent = parent;
+      node.depth = depth;
+      node.color = depth <= 1 ? (node.color || moduleColor) : moduleColor;
+      node.moduleName = depth === 1 ? node.name : moduleName;
+      allNodes.push(node);
+      if (node.children) node.children.forEach(child => prepare(child, node, depth + 1, node.color, node.moduleName));
+    }
+    prepare(courseData);
+    expanded.add("root");
+    document.getElementById("topicCount").textContent = allNodes.length - 1;
+
+    function nodeWidth(node) { return node.depth === 0 ? 208 : node.depth === 1 ? 210 : node.depth === 2 ? 214 : 220; }
+    function nodeHeight(node) { return node.depth === 0 ? 76 : node.depth === 1 ? 66 : node.depth === 2 ? 60 : 54; }
+    function xGap(depth) { return [0, 105, 88, 88][depth] || 88; }
+    function yGap(node) { return node.depth <= 1 ? 94 : node.depth === 2 ? 76 : 66; }
+    function hasVisibleChildren(node) { return node.children && expanded.has(node.id); }
+    function matches(node) {
+      if (!searchTerm) return false;
+      const haystack = [node.name, node.desc, ...(node.points || []), ...(node.applications || [])].join(" ").toLowerCase();
+      return haystack.includes(searchTerm);
+    }
+    function esc(value) {
+      return String(value || "").replace(/[&<>'"]/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;","'":"&#39;",'"':"&quot;"}[ch]));
+    }
+    function el(tag, attrs = {}) {
+      const node = document.createElementNS(svgNS, tag);
+      Object.entries(attrs).forEach(([key, value]) => node.setAttribute(key, value));
+      return node;
+    }
+    function wrapLines(text, limit) {
+      if (text.length <= limit) return [text];
+      const lines = [];
+      let rest = text;
+      while (rest.length > limit && lines.length < 2) { lines.push(rest.slice(0, limit)); rest = rest.slice(limit); }
+      if (rest) lines[lines.length - 1] = lines[lines.length - 1].slice(0, Math.max(1, limit - 1)) + "…";
+      return lines;
+    }
+
+    function layoutTree() {
+      visibleNodes = [];
+      let cursor = 0;
+      let maxRight = 0;
+      function visit(node, depth) {
+        node._x = depth === 0 ? 0 : node.parent._x + nodeWidth(node.parent) + xGap(depth);
+        visibleNodes.push(node);
+        if (hasVisibleChildren(node)) {
+          node.children.forEach(child => visit(child, depth + 1));
+          node._y = (node.children[0]._y + node.children[node.children.length - 1]._y) / 2;
+        } else {
+          node._y = cursor;
+          cursor += yGap(node);
+        }
+        maxRight = Math.max(maxRight, node._x + nodeWidth(node));
+      }
+      visit(courseData, 0);
+      return { maxRight };
+    }
+
+    function render() {
+      layoutTree();
+      linksLayer.replaceChildren();
+      nodesLayer.replaceChildren();
+      const byId = new Map(visibleNodes.map(node => [node.id, node]));
+      visibleNodes.forEach(node => {
+        if (!node.parent || !byId.has(node.parent.id)) return;
+        const parent = node.parent;
+        const sx = parent._x + nodeWidth(parent), sy = parent._y;
+        const tx = node._x, ty = node._y;
+        const bend = Math.max(45, (tx - sx) * .46);
+        const path = el("path", { d: `M ${sx} ${sy} C ${sx + bend} ${sy}, ${tx - bend} ${ty}, ${tx} ${ty}`, class: "link", stroke: node.color });
+        linksLayer.appendChild(path);
+      });
+      visibleNodes.forEach(node => {
+        const w = nodeWidth(node), h = nodeHeight(node), root = node.depth === 0;
+        const g = el("g", { transform: `translate(${node._x},${node._y - h / 2})`, class: `node${root ? " root" : ""}${selectedId === node.id ? " selected" : ""}${matches(node) ? " match" : ""}`, tabindex: "0", role: "button", "aria-label": `${node.name}，点击查看详情` });
+        const rect = el("rect", { width: w, height: h, rx: root ? 12 : 8, class: "node-bg", fill: root ? node.color : "#FFFFFF", stroke: node.color });
+        g.appendChild(rect);
+        if (!root) g.appendChild(el("rect", { width: 5, height: h, rx: 2.5, fill: node.color }));
+        const lines = wrapLines(node.name, root ? 12 : node.depth === 1 ? 12 : 13);
+        const text = el("text", { x: root ? 18 : 17, y: lines.length === 2 ? h / 2 - 6 : h / 2 + 4, class: "node-name" });
+        lines.forEach((line, index) => {
+          const tspan = el("tspan", { x: root ? 18 : 17, dy: index === 0 ? 0 : 18 });
+          tspan.textContent = line;
+          text.appendChild(tspan);
+        });
+        g.appendChild(text);
+        if (node.meta && lines.length === 1) {
+          const meta = el("text", { x: root ? 18 : 17, y: h - 11, class: "node-meta" });
+          meta.textContent = node.meta;
+          g.appendChild(meta);
+        }
+        if (node.children) {
+          const toggle = el("g", { transform: `translate(${w - 17},${h / 2})`, class: "toggle", role: "button", "aria-label": expanded.has(node.id) ? "收起子节点" : "展开子节点" });
+          toggle.appendChild(el("circle", { r: 11, stroke: root ? "rgba(255,255,255,.65)" : node.color }));
+          const sign = el("text", { y: 5, fill: root ? node.color : node.color });
+          sign.textContent = expanded.has(node.id) ? "−" : "+";
+          toggle.appendChild(sign);
+          toggle.addEventListener("click", event => { event.stopPropagation(); toggleNode(node); });
+          g.appendChild(toggle);
+        }
+        g.addEventListener("click", () => selectNode(node));
+        g.addEventListener("keydown", event => {
+          if (event.key === "Enter") selectNode(node);
+          if (event.key === " ") { event.preventDefault(); toggleNode(node); }
+        });
+        nodesLayer.appendChild(g);
+      });
+      applyView();
+      updateSearchStatus();
+    }
+
+    function selectNode(node) {
+      selectedId = node.id;
+      const module = node.depth === 0 ? "课程总览" : node.moduleName;
+      const points = node.points || [];
+      const apps = node.applications || [];
+      details.innerHTML = `
+        <p class="eyebrow">${esc(module)}</p>
+        <h2>${esc(node.name)}</h2>
+        <p class="detail-desc">${esc(node.desc || "该节点用于组织课程知识内容，点击展开可继续查看下级知识点。")}</p>
+        ${points.length ? `<section class="detail-section"><h3>学习要点</h3><ul>${points.map(item => `<li>${esc(item)}</li>`).join("")}</ul></section>` : ""}
+        ${apps.length ? `<section class="detail-section"><h3>工程联系</h3><ul>${apps.map(item => `<li>${esc(item)}</li>`).join("")}</ul></section>` : ""}
+        ${node.link ? `<a class="resource-link" href="${esc(node.link)}">打开相关课程资源 →</a>` : ""}
+        <p class="detail-footer">知识路径：集成电路工程算法${node.depth > 0 ? " / " + esc(module) : ""}${node.depth > 1 ? " / " + esc(node.name) : ""}</p>`;
+      render();
+    }
+
+    function toggleNode(node) {
+      if (!node.children) { selectNode(node); return; }
+      if (expanded.has(node.id)) expanded.delete(node.id); else expanded.add(node.id);
+      selectNode(node);
+    }
+    function applyView() { viewport.setAttribute("transform", `translate(${view.x},${view.y}) scale(${view.k})`); }
+    function fitToView() {
+      if (!visibleNodes.length) return;
+      const cw = canvasWrap.clientWidth, ch = canvasWrap.clientHeight;
+      const minX = Math.min(...visibleNodes.map(n => n._x)) - 35;
+      const minY = Math.min(...visibleNodes.map(n => n._y - nodeHeight(n) / 2)) - 35;
+      const maxX = Math.max(...visibleNodes.map(n => n._x + nodeWidth(n))) + 35;
+      const maxY = Math.max(...visibleNodes.map(n => n._y + nodeHeight(n) / 2)) + 35;
+      const k = Math.max(.18, Math.min(1.18, (cw - 30) / (maxX - minX), (ch - 30) / (maxY - minY)));
+      view.k = k;
+      view.x = (cw - (maxX - minX) * k) / 2 - minX * k;
+      view.y = (ch - (maxY - minY) * k) / 2 - minY * k;
+      applyView();
+    }
+    function zoomAt(factor, cx = canvasWrap.clientWidth / 2, cy = canvasWrap.clientHeight / 2) {
+      const oldK = view.k;
+      const newK = Math.max(.18, Math.min(2.8, oldK * factor));
+      view.x = cx - (cx - view.x) * newK / oldK;
+      view.y = cy - (cy - view.y) * newK / oldK;
+      view.k = newK;
+      applyView();
+    }
+    function updateSearchStatus() {
+      if (!searchTerm) { searchStatus.textContent = ""; return; }
+      const count = allNodes.filter(matches).length;
+      searchStatus.textContent = count ? `${count} 处匹配` : "无匹配";
+    }
+    function revealMatches() {
+      if (!searchTerm) return;
+      allNodes.forEach(node => {
+        if (!matches(node)) return;
+        let p = node.parent;
+        while (p) { expanded.add(p.id); p = p.parent; }
+      });
+    }
+
+    document.getElementById("expandAll").addEventListener("click", () => {
+      allNodes.filter(n => n.children).forEach(n => expanded.add(n.id)); render(); fitToView();
+    });
+    document.getElementById("collapseAll").addEventListener("click", () => {
+      expanded.clear(); expanded.add("root"); selectedId = "root"; selectNode(courseData); fitToView();
+    });
+    document.getElementById("fitView").addEventListener("click", fitToView);
+    document.getElementById("zoomReset").addEventListener("click", fitToView);
+    document.getElementById("zoomIn").addEventListener("click", () => zoomAt(1.22));
+    document.getElementById("zoomOut").addEventListener("click", () => zoomAt(1 / 1.22));
+    document.getElementById("fullscreen").addEventListener("click", () => {
+      if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();
+      else document.exitFullscreen?.();
+    });
+    searchInput.addEventListener("input", () => {
+      searchTerm = searchInput.value.trim().toLowerCase();
+      revealMatches(); render();
+      if (searchTerm) fitToView();
+    });
+
+    let drag = null;
+    svg.addEventListener("pointerdown", event => {
+      if (event.target.closest(".node")) return;
+      drag = { x: event.clientX, y: event.clientY, vx: view.x, vy: view.y };
+      svg.setPointerCapture(event.pointerId); svg.classList.add("dragging");
+    });
+    svg.addEventListener("pointermove", event => {
+      if (!drag) return;
+      view.x = drag.vx + event.clientX - drag.x;
+      view.y = drag.vy + event.clientY - drag.y;
+      applyView();
+    });
+    function endDrag() { drag = null; svg.classList.remove("dragging"); }
+    svg.addEventListener("pointerup", endDrag);
+    svg.addEventListener("pointercancel", endDrag);
+    svg.addEventListener("wheel", event => {
+      event.preventDefault();
+      const rect = svg.getBoundingClientRect();
+      zoomAt(event.deltaY < 0 ? 1.12 : 1 / 1.12, event.clientX - rect.left, event.clientY - rect.top);
+    }, { passive: false });
+
+    const legend = document.getElementById("moduleLegend");
+    courseData.children.forEach(module => {
+      const button = document.createElement("button");
+      button.type = "button"; button.className = "legend-btn";
+      button.innerHTML = `<span class="legend-dot" style="background:${module.color}"></span>${esc(module.name)}`;
+      button.addEventListener("click", () => {
+        expanded.clear(); expanded.add("root"); expanded.add(module.id);
+        selectNode(module); fitToView();
+      });
+      legend.appendChild(button);
+    });
+    window.addEventListener("resize", fitToView);
+    selectNode(courseData);
+    requestAnimationFrame(fitToView);
+  </script>
+</body>
+</html>

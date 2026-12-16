@@ -673,7 +673,7 @@ def printCVCN(bibDB, stringMap, highlightAuthors, entries, publishType, indexOff
     %s
 }
             """ % (prefix, count, author.replace(" and", ","), title, 
-                   "中国专利" if publisher == 'Chinese Patent' else publisher, 
+                   "中国发明专利" if publisher == 'Chinese Patent' else publisher, 
                    number, addressAndDate, annotate))
         elif publishType == 'conference_journal':
             print("""

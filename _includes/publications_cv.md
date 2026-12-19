@@ -22,7 +22,7 @@
             
 * C256. Haichuan Liu, Zizheng Guo, Zuodong Zhang, Haoyi Zhang, Chunyuan Zhao, Kairong Guo, Shenglu Hua, Guannan Guo\* and **Yibo Lin**\*, "PACT: A Runtime Contract for Sparse-Topology Updates in GPU-Accelerated Timing ECOs," IEEE/ACM Asia and South Pacific Design Automation Conference (ASPDAC), Tokyo, Japan, Jan 25-28, 2027. ([preprint](/publications/papers/TIMING_PACT_ASPDAC2027_Liu.pdf){: .share-button-noborder})(accepted)
             
-* C255. Xizhe Shi, Zizheng Guo, Zuodong Zhang, Guannan Guo, Yun Liang, Runsheng Wang\* and **Yibo Lin**\*, "HeteroSTA 2.0: Fast Clock-Aware Timing Propagation for Complex Clock Logic and Constraints with State Flow Graph Abstraction," IEEE/ACM Asia and South Pacific Design Automation Conference (ASPDAC), Tokyo, Japan, Jan 25-28, 2027. ([preprint](/publications/papers/STA_ASPDAC2027_Shi.pdf){: .share-button-noborder})(accepted)
+* C255. Xizhe Shi, Zizheng Guo, Zuodong Zhang, Guannan Guo, Yun Liang, Runsheng Wang\* and **Yibo Lin**\*, "HeteroSTA 2.0: Fast Clock-Aware Timing Propagation for Complex Clock Logic and Constraints with State Flow Graph Abstraction," IEEE/ACM Asia and South Pacific Design Automation Conference (ASPDAC), Tokyo, Japan, Jan 25-28, 2027. ([preprint](/publications/papers/TIMING_ASPDAC2027_Shi.pdf){: .share-button-noborder})(accepted)
             
 * C254. Jiahao Xu, Yuhao Ji, Yifan Shi, Zizheng Guo, Zuodong Zhang, **Yibo Lin** and Bei Yu\*, "Obstacle-Aware Timing-Driven Buffer Insertion via Feasible Shallow-Light Topology Reconstruction," IEEE/ACM Asia and South Pacific Design Automation Conference (ASPDAC), Tokyo, Japan, Jan 25-28, 2027. (accepted)
             

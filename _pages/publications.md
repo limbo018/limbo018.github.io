@@ -61,7 +61,7 @@ Conference and Journal Papers
      * IEEE/ACM Asia and South Pacific Design Automation Conference (ASPDAC), Tokyo, Japan, Jan 25-28, 2027.
             
   ### C255. HeteroSTA 2.0: Fast Clock-Aware Timing Propagation for Complex Clock Logic and Constraints with State Flow Graph Abstraction 
-     * <a href="/publications/papers/STA_ASPDAC2027_Shi.pdf" style="color:#3793ae">preprint</a> \| accepted
+     * <a href="/publications/papers/TIMING_ASPDAC2027_Shi.pdf" style="color:#3793ae">preprint</a> \| accepted
      * Xizhe Shi, Zizheng Guo, Zuodong Zhang, Guannan Guo, Yun Liang, Runsheng Wang\* and **Yibo Lin**\* 
      * IEEE/ACM Asia and South Pacific Design Automation Conference (ASPDAC), Tokyo, Japan, Jan 25-28, 2027.
             

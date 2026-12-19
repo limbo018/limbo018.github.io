@@ -18,6 +18,58 @@ Conference and Journal Papers
 ======
 (\* denotes corresponding authors)
 
+* 2027
+
+  ### C263. HeteroPower 2.0: A CPU-GPU Heterogeneous Engine for Glitch-Aware Time-Based Gate-Level Power Analysis 
+     * <a href="/publications/papers/POWER_ASPDAC2027_Shi.pdf" style="color:#3793ae">preprint</a> \| accepted
+     * Xizhe Shi, Zizheng Guo, Zhuangfei Wang, Tianxiang Zhu, Zuodong Zhang, Guannan Guo, Yun Liang, Runsheng Wang\* and **Yibo Lin**\* 
+     * IEEE/ACM Asia and South Pacific Design Automation Conference (ASPDAC), Tokyo, Japan, Jan 25-28, 2027.
+            
+  ### C262. MoL-PAM: Joint P/G TSV Planning and Macro Refinement for Memory-on-Logic 3D ICs via a Benders-Type Decomposition Heuristic 
+     * accepted
+     * Jiaxi Jiang, Yuxuan Zhao, Zhen Zhuang, Siting Liu, Yuntao Lu, Yuhao Ji, Yifan Shi, Xuanqi Chen, Tsung-Yi Ho, **Yibo Lin** and Bei Yu\* 
+     * IEEE/ACM Asia and South Pacific Design Automation Conference (ASPDAC), Tokyo, Japan, Jan 25-28, 2027.
+            
+  ### C261. LEGO: From Reusable Circuit Skills to Agentic Digital Chip Design Flow 
+     * <a href="/publications/papers/AGENT_ASPDAC2027_Lin.pdf" style="color:#3793ae">preprint</a> \| *Invited Paper*
+     * Jincheng Lou, Ruohan Xu and **Yibo Lin**\* 
+     * IEEE/ACM Asia and South Pacific Design Automation Conference (ASPDAC), Tokyo, Japan, Jan 25-28, 2027.
+            
+  ### C260. SPLIT-MOR: Fast and Accurate Model Order Reduction for Nonlinear Transient Thermal Simulation of 2.5D/3D ICs 
+     * <a href="https://arxiv.org/pdf/2611.17693" style="color:#3793ae">preprint</a> \| accepted
+     * Zebin Shi, Tianxiang Zhu, **Yibo Lin**\* and Runsheng Wang\* 
+     * IEEE/ACM Asia and South Pacific Design Automation Conference (ASPDAC), Tokyo, Japan, Jan 25-28, 2027.
+            
+  ### C259. Thermal-Aware 3D IC Design: Bridging Thermal Simulation and True-3D Physical Design 
+     * <a href="/publications/papers/THERMAL_ASPDAC2027_Lin.pdf" style="color:#3793ae">preprint</a> \| *Invited Paper*
+     * Yifan Chen, Xizhe Shi, Tianxiang Zhu, Runsheng Wang and **Yibo Lin**\* 
+     * IEEE/ACM Asia and South Pacific Design Automation Conference (ASPDAC), Tokyo, Japan, Jan 25-28, 2027.
+            
+  ### C258. CRAFT: Constraint-Guided Region-Adaptive Search over Broad Design Spaces for High-Dimensional Analog Circuit Sizing 
+     * <a href="/publications/papers/ANALOG_ASPDAC2027_Fan.pdf" style="color:#3793ae">preprint</a> \| accepted
+     * Weijian Fan, Pengcheng Guo, Shicheng Yin, Zhuoyi Chen, Haoyi Zhang, Runsheng Wang, Linxiao Shen and **Yibo Lin**\* 
+     * IEEE/ACM Asia and South Pacific Design Automation Conference (ASPDAC), Tokyo, Japan, Jan 25-28, 2027.
+            
+  ### C257. RAPID: An Efficient and Accurate Ratio-Based Analytical Proxy for Interconnect Delay 
+     * <a href="/publications/papers/TIMING_RAPID_ASPDAC2027_Liu.pdf" style="color:#3793ae">preprint</a> \| accepted
+     * Haichuan Liu, Zizheng Guo, Zuodong Zhang, Yuanqing Cheng, Guannan Guo\*, Runsheng Wang and **Yibo Lin**\* 
+     * IEEE/ACM Asia and South Pacific Design Automation Conference (ASPDAC), Tokyo, Japan, Jan 25-28, 2027.
+            
+  ### C256. PACT: A Runtime Contract for Sparse-Topology Updates in GPU-Accelerated Timing ECOs 
+     * <a href="/publications/papers/TIMING_PACT_ASPDAC2027_Liu.pdf" style="color:#3793ae">preprint</a> \| accepted
+     * Haichuan Liu, Zizheng Guo, Zuodong Zhang, Haoyi Zhang, Chunyuan Zhao, Kairong Guo, Shenglu Hua, Guannan Guo\* and **Yibo Lin**\* 
+     * IEEE/ACM Asia and South Pacific Design Automation Conference (ASPDAC), Tokyo, Japan, Jan 25-28, 2027.
+            
+  ### C255. HeteroSTA 2.0: Fast Clock-Aware Timing Propagation for Complex Clock Logic and Constraints with State Flow Graph Abstraction 
+     * <a href="/publications/papers/STA_ASPDAC2027_Shi.pdf" style="color:#3793ae">preprint</a> \| accepted
+     * Xizhe Shi, Zizheng Guo, Zuodong Zhang, Guannan Guo, Yun Liang, Runsheng Wang\* and **Yibo Lin**\* 
+     * IEEE/ACM Asia and South Pacific Design Automation Conference (ASPDAC), Tokyo, Japan, Jan 25-28, 2027.
+            
+  ### C254. Obstacle-Aware Timing-Driven Buffer Insertion via Feasible Shallow-Light Topology Reconstruction 
+     * accepted
+     * Jiahao Xu, Yuhao Ji, Yifan Shi, Zizheng Guo, Zuodong Zhang, **Yibo Lin** and Bei Yu\* 
+     * IEEE/ACM Asia and South Pacific Design Automation Conference (ASPDAC), Tokyo, Japan, Jan 25-28, 2027.
+            
 * 2026
 
   ### J253. [URoute: Universal Routability Prediction](https://doi.org/10.1109/TCAD.2025.3636449) 

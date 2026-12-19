@@ -6,6 +6,26 @@
 (\* denotes corresponding authors)
 
 
+* C263. Xizhe Shi, Zizheng Guo, Zhuangfei Wang, Tianxiang Zhu, Zuodong Zhang, Guannan Guo, Yun Liang, Runsheng Wang\* and **Yibo Lin**\*, "HeteroPower 2.0: A CPU-GPU Heterogeneous Engine for Glitch-Aware Time-Based Gate-Level Power Analysis," IEEE/ACM Asia and South Pacific Design Automation Conference (ASPDAC), Tokyo, Japan, Jan 25-28, 2027. ([preprint](/publications/papers/POWER_ASPDAC2027_Shi.pdf){: .share-button-noborder})(accepted)
+            
+* C262. Jiaxi Jiang, Yuxuan Zhao, Zhen Zhuang, Siting Liu, Yuntao Lu, Yuhao Ji, Yifan Shi, Xuanqi Chen, Tsung-Yi Ho, **Yibo Lin** and Bei Yu\*, "MoL-PAM: Joint P/G TSV Planning and Macro Refinement for Memory-on-Logic 3D ICs via a Benders-Type Decomposition Heuristic," IEEE/ACM Asia and South Pacific Design Automation Conference (ASPDAC), Tokyo, Japan, Jan 25-28, 2027. (accepted)
+            
+* C261. Jincheng Lou, Ruohan Xu and **Yibo Lin**\*, "LEGO: From Reusable Circuit Skills to Agentic Digital Chip Design Flow," IEEE/ACM Asia and South Pacific Design Automation Conference (ASPDAC), Tokyo, Japan, Jan 25-28, 2027. ([preprint](/publications/papers/AGENT_ASPDAC2027_Lin.pdf){: .share-button-noborder})(*Invited Paper*)
+            
+* C260. Zebin Shi, Tianxiang Zhu, **Yibo Lin**\* and Runsheng Wang\*, "SPLIT-MOR: Fast and Accurate Model Order Reduction for Nonlinear Transient Thermal Simulation of 2.5D/3D ICs," IEEE/ACM Asia and South Pacific Design Automation Conference (ASPDAC), Tokyo, Japan, Jan 25-28, 2027. ([preprint](https://arxiv.org/pdf/2611.17693){: .share-button-noborder})(accepted)
+            
+* C259. Yifan Chen, Xizhe Shi, Tianxiang Zhu, Runsheng Wang and **Yibo Lin**\*, "Thermal-Aware 3D IC Design: Bridging Thermal Simulation and True-3D Physical Design," IEEE/ACM Asia and South Pacific Design Automation Conference (ASPDAC), Tokyo, Japan, Jan 25-28, 2027. ([preprint](/publications/papers/THERMAL_ASPDAC2027_Lin.pdf){: .share-button-noborder})(*Invited Paper*)
+            
+* C258. Weijian Fan, Pengcheng Guo, Shicheng Yin, Zhuoyi Chen, Haoyi Zhang, Runsheng Wang, Linxiao Shen and **Yibo Lin**\*, "CRAFT: Constraint-Guided Region-Adaptive Search over Broad Design Spaces for High-Dimensional Analog Circuit Sizing," IEEE/ACM Asia and South Pacific Design Automation Conference (ASPDAC), Tokyo, Japan, Jan 25-28, 2027. ([preprint](/publications/papers/ANALOG_ASPDAC2027_Fan.pdf){: .share-button-noborder})(accepted)
+            
+* C257. Haichuan Liu, Zizheng Guo, Zuodong Zhang, Yuanqing Cheng, Guannan Guo\*, Runsheng Wang and **Yibo Lin**\*, "RAPID: An Efficient and Accurate Ratio-Based Analytical Proxy for Interconnect Delay," IEEE/ACM Asia and South Pacific Design Automation Conference (ASPDAC), Tokyo, Japan, Jan 25-28, 2027. ([preprint](/publications/papers/TIMING_RAPID_ASPDAC2027_Liu.pdf){: .share-button-noborder})(accepted)
+            
+* C256. Haichuan Liu, Zizheng Guo, Zuodong Zhang, Haoyi Zhang, Chunyuan Zhao, Kairong Guo, Shenglu Hua, Guannan Guo\* and **Yibo Lin**\*, "PACT: A Runtime Contract for Sparse-Topology Updates in GPU-Accelerated Timing ECOs," IEEE/ACM Asia and South Pacific Design Automation Conference (ASPDAC), Tokyo, Japan, Jan 25-28, 2027. ([preprint](/publications/papers/TIMING_PACT_ASPDAC2027_Liu.pdf){: .share-button-noborder})(accepted)
+            
+* C255. Xizhe Shi, Zizheng Guo, Zuodong Zhang, Guannan Guo, Yun Liang, Runsheng Wang\* and **Yibo Lin**\*, "HeteroSTA 2.0: Fast Clock-Aware Timing Propagation for Complex Clock Logic and Constraints with State Flow Graph Abstraction," IEEE/ACM Asia and South Pacific Design Automation Conference (ASPDAC), Tokyo, Japan, Jan 25-28, 2027. ([preprint](/publications/papers/STA_ASPDAC2027_Shi.pdf){: .share-button-noborder})(accepted)
+            
+* C254. Jiahao Xu, Yuhao Ji, Yifan Shi, Zizheng Guo, Zuodong Zhang, **Yibo Lin** and Bei Yu\*, "Obstacle-Aware Timing-Driven Buffer Insertion via Feasible Shallow-Light Topology Reconstruction," IEEE/ACM Asia and South Pacific Design Automation Conference (ASPDAC), Tokyo, Japan, Jan 25-28, 2027. (accepted)
+            
 * J253. Zhenkun Lin, **Yibo Lin**, Genggeng Liu\* and Gang Du, "[URoute: Universal Routability Prediction](https://doi.org/10.1109/TCAD.2025.3636449)," IEEE Transactions on Computer-Aided Design of Integrated Circuits and Systems (TCAD), 2026. (accepted)
             
 * J252. Xu He\*, Yushan Wang, Chenjing Yang, Renjun Zhao, **Yibo Lin**, Peiyu Liao, Bei Yu, Yao Wang, Chang Liu and Yang Guo, "[Efficient Timing Prediction and Optimization Using Derivable Gradient Boosting Machine Model at Placement Stage](https://doi.org/10.1145/3780100)," ACM Transactions on Design Automation of Electronic Systems (TODAES), 2026. (accepted)
